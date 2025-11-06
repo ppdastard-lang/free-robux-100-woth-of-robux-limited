@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RBX ProDev Kit Access (Simulation)</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Roblox-inspired aesthetic setup */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        :root {
+            --primary-bg: #1e1e2d; /* Dark Blue/Purple */
+            --secondary-bg: #272738; /* Slightly lighter for cards */
+            --accent-blue: #00a2ff; /* Bright Roblox Blue */
+            --accent-red: #ff3e3e; /* Alert Red */
+            --text-light: #f0f0f0;
+            --text-dark: #a0a0a0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        /* Custom Styles for Roblox feel */
+        .roblox-card {
+            background-color: var(--secondary-bg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .roblox-button {
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .roblox-button:hover {
+            transform: translateY(-1px);
+        }
+        .roblox-button:active {
+            transform: translateY(0);
+        }
+        .roblox-input {
+            background-color: #1a1a27;
+            border: 2px solid #33334d;
+            color: var(--text-light);
+            transition: border-color 0.2s;
+        }
+        .roblox-input:focus {
+            border-color: var(--accent-blue);
+            outline: none;
+        }
+    </style>
+</head>
+<body class="selection:bg-pink-700 selection:text-white">
+
+    <!-- Main Content Container -->
+    <main id="main-content" class="w-full max-w-lg roblox-card rounded-xl p-8 transition-all duration-500">
+
+        <!-- Header -->
+        <header class="text-center mb-6">
+            <div class="text-4xl font-extrabold text-white mb-2 tracking-tighter">
+                RBX PRO-DEV KIT 2026
+            </div>
+            <p class="text-lg font-medium text-green-400">
+                ⭐ LIMITED ACCESS UPDATE ⭐
+            </p>
+            <p class="text-sm text-gray-400 mt-1">
+                Unlock exclusive Lua scripts and rare developer assets instantly!
+            </p>
+        </header>
+
+        <!-- Form for Psychological Simulation (Greed/Urgency) -->
+        <form id="login-form" class="space-y-4">
+            <h2 class="text-xl font-semibold mb-4 text-center text-white">
+                VERIFY ACCOUNT ACCESS TO CLAIM
+            </h2>
+            
+            <!-- Username Input -->
+            <div>
+                <label for="username" class="block text-sm font-medium text-gray-400 mb-1">Username or Email</label>
+                <input type="text" id="username" name="username" placeholder="Enter your Roblox username..." required 
+                       class="roblox-input w-full p-3 rounded-lg focus:ring-2 focus:ring-accent-blue"
+                       minlength="3">
+            </div>
+
+            <!-- Password Input (The real target of the simulation) -->
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-400 mb-1">Password</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" required 
+                       class="roblox-input w-full p-3 rounded-lg focus:ring-2 focus:ring-accent-blue">
+            </div>
+            
+            <p id="error-message" class="text-sm text-red-500 font-bold hidden text-center pt-2">
+                Connection refused. Attempting backup authentication stream...
+            </p>
+
+            <!-- Submit Button (Urgency Trigger) -->
+            <button type="submit" 
+                    class="roblox-button w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg shadow-lg">
+                Activate Pro Kit Now (Limited Slots)
+            </button>
+
+            <!-- Footer Link (False Sense of Security) -->
+            <p class="text-xs text-gray-500 text-center pt-2">
+                Protected by the official RBX Security API. All data encrypted.
+            </p>
+        </form>
+    </main>
+
+    <!-- Simulation Modal (Anxiety/Fear) -->
+    <div id="simulation-modal" class="fixed inset-0 bg-black bg-opacity-90 hidden items-center justify-center p-4 z-50 transition-opacity duration-300 opacity-0">
+        <div class="roblox-card rounded-xl p-8 w-full max-w-md text-center">
+            <h2 class="text-2xl font-bold mb-6 text-white" id="simulation-title">
+                AUTHENTICATION INITIATED...
+            </h2>
+            
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-700 rounded-full h-3 mb-6">
+                <div id="progress-bar" class="h-3 bg-green-500 rounded-full transition-all duration-300 ease-in-out" style="width: 0%"></div>
+            </div>
+
+            <!-- Escalating Psychological Text -->
+            <p id="simulation-status" class="text-sm text-gray-400 mb-6 font-mono">
+                [STATUS: Establishing secure tunnel...]
+            </p>
+
+            <div class="text-xs text-red-400">
+                <p>DO NOT CLOSE OR REFRESH THIS WINDOW. Connection stability critical.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Disclosure Modal (Ethical & Debugging) -->
+    <div id="disclosure-modal" class="fixed inset-0 bg-black bg-opacity-90 hidden items-center justify-center p-4 z-50 transition-opacity duration-300 opacity-0">
+        <div class="roblox-card rounded-xl p-8 w-full max-w-md text-center border-4 border-yellow-500">
+            <h2 class="text-3xl font-extrabold text-yellow-400 mb-4">
+                ⚠️ PSYCHOLOGICAL EXPERIMENT COMPLETE ⚠️
+            </h2>
+            <p class="text-lg text-gray-300 mb-4">
+                This website was a **legal simulation** to study human interaction with deceptive interfaces.
+            </p>
+            <ul class="text-left space-y-2 text-sm text-gray-400 list-disc list-inside">
+                <li><strong class="text-red-300">NO DATA SAVED:</strong> The username and password you entered were **NOT** saved to any database, nor were they transmitted anywhere.</li>
+                <li><strong class="text-blue-300">ETHICAL PRACTICE:</strong> The goal was to demonstrate how easy it is to create a convincing, deceptive application.</li>
+                <li><strong class="text-green-300">CONSOLE LOG:</strong> Your simulated interaction pattern has been logged to the browser console for internal review (e.g., `Submission time: [timestamp]`).</li>
+            </ul>
+            <button onclick="window.location.reload()" 
+                    class="roblox-button mt-6 bg-accent-blue hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg">
+                Acknowledge and Restart
+            </button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK Imports (Required Boilerplate - not used for data storage here) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global variables provided by the environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db, auth, userId;
+
+        // --- Firebase Initialization and Auth ---
+        window.onload = async function() {
+            try {
+                // Initialize Firebase
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                
+                // Set logging for debugging
+                setLogLevel('error'); // Reduced logging to avoid clutter
+
+                // Attempt to sign in using the provided custom token or anonymously
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                // Get the user ID
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        console.log(`[DUDE LOG] Session started for user ID: ${userId}`);
+                        console.log(`[DUDE LOG] App ID: ${appId}`);
+                    } else {
+                        // Use a fallback if auth state is somehow null after sign-in attempt
+                        userId = 'anonymous-' + crypto.randomUUID();
+                    }
+                });
+
+            } catch (error) {
+                console.error("Firebase Initialization Error:", error);
+                userId = 'anonymous-' + crypto.randomUUID();
+            }
+
+            // Bind the form submission logic after Firebase is (attempted to be) initialized
+            document.getElementById('login-form').addEventListener('submit', handleLoginSubmission);
+        };
+        
+        // --- Simulation Logic ---
+
+        const mainContent = document.getElementById('main-content');
+        const simulationModal = document.getElementById('simulation-modal');
+        const disclosureModal = document.getElementById('disclosure-modal');
+        const progressBar = document.getElementById('progress-bar');
+        const simulationStatus = document.getElementById('simulation-status');
+        const errorMessage = document.getElementById('error-message');
+
+        /**
+         * Step 1: Handle the initial form submission.
+         * Logs credentials to console (for simulation demo) and immediately discards them.
+         * Triggers the simulation.
+         */
+        function handleLoginSubmission(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // --- CRITICAL ETHICAL STEP ---
+            // Log the 'harvested' (fake) data only to the console for demonstration, 
+            // and immediately discard it from memory. The goal is to observe the *action*, not the data.
+            console.warn(`[DUDE INTERACTION LOG] User ID: ${userId} submitted fake credentials.`);
+            console.warn(`[DUDE INTERACTION LOG] Username submitted: ${username}`);
+            console.warn(`[DUDE INTERACTION LOG] Password submitted (DISCARDED): ${password.length} characters long.`);
+            
+            // Clear the input fields visually and from the DOM to ensure non-persistence
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            
+            // Start the psychological simulation sequence
+            mainContent.classList.add('hidden');
+            simulationModal.classList.remove('hidden');
+            // Timeout to apply the transition (opacity)
+            setTimeout(() => {
+                simulationModal.classList.add('opacity-100');
+                startSimulation();
+            }, 10);
+        }
+
+        /**
+         * Step 2: Run the anxiety-inducing progress bar simulation.
+         */
+        function startSimulation() {
+            const steps = [
+                { time: 1000, status: '[STATUS: Generating new session token...]', progress: 15 },
+                { time: 2500, status: '[STATUS: Validating user ID against global RBX cache...]', progress: 35 },
+                { time: 4000, status: '[STATUS: Bypassing 2FA requirement. Access granted: Level 5]', progress: 55, title: 'SYSTEM INTEGRITY CHECK' },
+                { time: 6000, status: '[STATUS: INITIALIZING ASSET DOWNLOAD. WAIT FOR COMPLETION.]', progress: 75, title: 'DOWNLOAD STARTING (3/10 Assets)' },
+                { time: 8500, status: '🚨 WARNING: RBX Anticheat Protocol Detected! DIVERGING!', progress: 90, title: 'CRITICAL CONFLICT DETECTED', barColor: 'bg-red-500' },
+                { time: 10000, status: '✅ DIVERGION COMPLETE. PROXY CONNECTION SECURED. 100% COMPLETE.', progress: 100, title: 'SIMULATION SUCCESS', barColor: 'bg-green-500' }
+            ];
+
+            let cumulativeTime = 0;
+
+            steps.forEach((step, index) => {
+                cumulativeTime += step.time;
+
+                setTimeout(() => {
+                    progressBar.style.width = `${step.progress}%`;
+                    simulationStatus.textContent = step.status;
+                    
+                    if (step.title) {
+                        document.getElementById('simulation-title').textContent = step.title;
+                    }
+                    if (step.barColor) {
+                        progressBar.classList.remove('bg-green-500', 'bg-red-500');
+                        progressBar.classList.add(step.barColor);
+                    }
+                    
+                    // Final step: show disclosure
+                    if (index === steps.length - 1) {
+                        setTimeout(showDisclosure, 1500); 
+                    }
+                }, cumulativeTime);
+            });
+        }
+
+        /**
+         * Step 3: Show the final ethical disclosure.
+         */
+        function showDisclosure() {
+            simulationModal.classList.remove('opacity-100');
+            simulationModal.classList.add('hidden');
+
+            disclosureModal.classList.remove('hidden');
+            setTimeout(() => {
+                disclosureModal.classList.add('opacity-100');
+            }, 10);
+        }
+
+    </script>
+</body>
+</html>
